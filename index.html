@@ -580,8 +580,11 @@
       </div>
     </div>
 
+    <div id="reorderableSections">
+
     <!-- The Signal -->
-    <div class="form-section" data-section-id="signal">
+    <div class="form-section" data-section-id="signal" ondragstart="onSectionDragStart(event,this)" ondragover="onSectionDragOver(event,this)" ondragleave="onSectionDragLeave(event,this)" ondrop="onSectionDrop(event,this)" ondragend="onSectionDragEnd(event,this)">
+      <span class="drag-handle" onmousedown="this.closest('.form-section').setAttribute('draggable','true')" onmouseup="this.closest('.form-section').removeAttribute('draggable')" onclick="event.stopPropagation()" title="Drag to reorder">⠿</span>
       <div class="form-section-title" onclick="toggleSection(this)"><span>The Signal <span class="section-chevron">▾</span></span><label class="section-enable-label" onclick="event.stopPropagation()"><input type="checkbox" id="signalEnableToggle" onchange="setSectionEnabled('signal',this.checked)"> Include</label></div>
       <div class="form-section-body">
       <div id="signalThemeToggle"></div>
@@ -692,8 +695,6 @@
       </select>
       </div>
     </div>
-
-    <div id="reorderableSections">
 
     <!-- Content Blocks -->
     <div class="form-section" data-section-id="current-projects" ondragstart="onSectionDragStart(event,this)" ondragover="onSectionDragOver(event,this)" ondragleave="onSectionDragLeave(event,this)" ondrop="onSectionDrop(event,this)" ondragend="onSectionDragEnd(event,this)">
@@ -2935,9 +2936,6 @@
             </td>
           </tr>` : ''}
 
-          <!-- THE SIGNAL -->
-          ${generateSignalHTML()}
-
           <!-- REORDERABLE SECTIONS -->
           ${(function() {
             const insightHTML = sectionEnabled.insight && (insightHeading || insightBody) ? `<tr id="prev-insight">
@@ -2975,6 +2973,7 @@
             </td>
           </tr>` : '';
             const sectionParts = {
+              'signal':           generateSignalHTML(),
               'current-projects': contentSectionHTML,
               'quote':            quoteHTML,
               'roc':              sectionEnabled.roc ? generatePqBlocksHTML('roc') : '',
@@ -3021,7 +3020,7 @@
   }
 
   // ── Section drag-to-reorder ──
-  const DEFAULT_SECTION_ORDER = ['current-projects','quote','roc','grapevine','generic','insight','procrastination'];
+  const DEFAULT_SECTION_ORDER = ['signal','current-projects','quote','roc','grapevine','generic','insight','procrastination'];
   let sectionOrder = [...DEFAULT_SECTION_ORDER];
   let sectionEnabled = { 'trivia-question': false, introduction: false, signal: false, 'current-projects': false, quote: false, roc: false, grapevine: false, generic: false, insight: false, procrastination: false };
   let dragSrcSection = null;
