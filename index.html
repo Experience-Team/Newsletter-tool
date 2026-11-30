@@ -515,6 +515,8 @@
              oninput="processImageUrl(this, 'heroImageUrlMsg', function() { renderPreview(); })"
              onpaste="setTimeout(function(){ processImageUrl(document.getElementById('heroImageUrl'), 'heroImageUrlMsg', function() { renderPreview(); }); }, 0)" />
       <div id="heroImageUrlMsg"></div>
+      <label style="margin-top:8px;">Image Link URL <span style="font-weight:400;color:#808080;">(optional — blank opens full-size)</span></label>
+      <input type="text" id="heroImageLinkUrl" placeholder="https://" oninput="renderPreview()" />
       </div>
     </div>
 
@@ -627,6 +629,7 @@
             <input type="text" id="signalImage1Alt" placeholder="Describe the image" oninput="renderPreview()" />
           </div>
         </div><div id="signalImg1Msg"></div>
+        <input type="text" id="signalImage1LinkUrl" placeholder="Image 1 link URL (optional — blank opens full-size)" oninput="renderPreview()" style="margin-top:4px;" />
       </div>
       <div id="signalImgSlot2" style="display:none;">
         <div class="inline-fields" style="margin-top:4px;">
@@ -639,6 +642,7 @@
             <input type="text" id="signalImage2Alt" placeholder="Describe the image" oninput="renderPreview()" />
           </div>
         </div><div id="signalImg2Msg"></div>
+        <input type="text" id="signalImage2LinkUrl" placeholder="Image 2 link URL (optional — blank opens full-size)" oninput="renderPreview()" style="margin-top:4px;" />
       </div>
       <div id="signalImgSlot3" style="display:none;">
         <div class="inline-fields" style="margin-top:4px;">
@@ -651,6 +655,7 @@
             <input type="text" id="signalImage3Alt" placeholder="Describe the image" oninput="renderPreview()" />
           </div>
         </div><div id="signalImg3Msg"></div>
+        <input type="text" id="signalImage3LinkUrl" placeholder="Image 3 link URL (optional — blank opens full-size)" oninput="renderPreview()" style="margin-top:4px;" />
       </div>
       <div id="signalImgSlot4" style="display:none;">
         <div class="inline-fields" style="margin-top:4px;">
@@ -663,6 +668,7 @@
             <input type="text" id="signalImage4Alt" placeholder="Describe the image" oninput="renderPreview()" />
           </div>
         </div><div id="signalImg4Msg"></div>
+        <input type="text" id="signalImage4LinkUrl" placeholder="Image 4 link URL (optional — blank opens full-size)" oninput="renderPreview()" style="margin-top:4px;" />
       </div>
       <label style="margin-top:10px;">Body</label>
       <div class="rich-editor-wrap">
@@ -790,6 +796,8 @@
              oninput="processImageUrl(this, 'insightImageUrlMsg', function() { renderPreview(); })"
              onpaste="setTimeout(function(){ processImageUrl(document.getElementById('insightImageUrl'), 'insightImageUrlMsg', function() { renderPreview(); }); }, 0)" />
       <div id="insightImageUrlMsg"></div>
+      <label style="margin-top:8px;">Image Link URL <span style="font-weight:400;color:#808080;">(optional — blank opens full-size)</span></label>
+      <input type="text" id="insightImageLinkUrl" placeholder="https://" oninput="renderPreview()" />
       <label for="insightBody" style="margin-top:10px;">Body</label>
       <div class="rich-editor-wrap">
         <div class="rich-toolbar">
@@ -978,13 +986,13 @@
     if (type === 'standard') {
       Object.assign(base, { heading: '', body: '', imageUrl: '', imageAlt: '', btnLabel: '', btnUrl: '' });
     } else if (type === 'image-text') {
-      Object.assign(base, { imageUrl: '', imageAlt: '', heading: '', body: '', linkText: '', linkUrl: '' });
+      Object.assign(base, { imageUrl: '', imageAlt: '', imageLinkUrl: '', heading: '', body: '', linkText: '', linkUrl: '' });
     } else if (type === 'two-column') {
       Object.assign(base, { leftHeading: '', leftBody: '', rightHeading: '', rightBody: '', btnLabel: '', btnUrl: '' });
     } else if (type === 'feature') {
-      Object.assign(base, { eyebrow: '', featureImageUrl: '', heading: '', subheading: '', h2heading: '', body: '', btnLabel: '', btnUrl: '' });
+      Object.assign(base, { eyebrow: '', featureImageUrl: '', featureImageLinkUrl: '', heading: '', subheading: '', h2heading: '', body: '', btnLabel: '', btnUrl: '' });
     } else if (type === 'current-project') {
-      Object.assign(base, { eyebrow: 'Current Project', heading: '', imageLayout: '1x', image1Url: '', image1Alt: '', image1Caption: '', image1CaptionUrl: '', image2Url: '', image2Alt: '', image2Caption: '', image2CaptionUrl: '', image3Url: '', image3Alt: '', image3Caption: '', image3CaptionUrl: '', image4Url: '', image4Alt: '', image4Caption: '', image4CaptionUrl: '', body: '', whatThisMeans: '', btnLabel: '', btnUrl: '' });
+      Object.assign(base, { eyebrow: 'Current Project', heading: '', imageLayout: '1x', image1Url: '', image1Alt: '', image1Caption: '', image1CaptionUrl: '', image1LinkUrl: '', image2Url: '', image2Alt: '', image2Caption: '', image2CaptionUrl: '', image2LinkUrl: '', image3Url: '', image3Alt: '', image3Caption: '', image3CaptionUrl: '', image3LinkUrl: '', image4Url: '', image4Alt: '', image4Caption: '', image4CaptionUrl: '', image4LinkUrl: '', body: '', whatThisMeans: '', btnLabel: '', btnUrl: '' });
     }
     blocks.push(base);
     renderBlocks();
@@ -1388,6 +1396,7 @@
           </div>
         </div>
         <div id="imgMsg_${b.id}"></div>
+        <input type="text" value="${escAttr(b.imageLinkUrl||'')}" placeholder="Image link URL (optional — blank opens full-size)" oninput="updateBlock(${b.id},'imageLinkUrl',this.value)" style="margin-top:4px;" />
         <label>Heading</label>
         <input type="text" value="${escAttr(b.heading)}" placeholder="e.g. Project Spotlight"
                oninput="updateBlock(${b.id}, 'heading', this.value)" />
@@ -1440,6 +1449,7 @@
         <label>Full-width Image URL <span style="font-weight:400;color:#808080;">(optional)</span></label>
         <input type="text" value="${escAttr(b.featureImageUrl)}" placeholder="e.g. https://res.cloudinary.com/…/banner.jpg"
                oninput="updateBlock(${b.id}, 'featureImageUrl', this.value)" />
+        <input type="text" value="${escAttr(b.featureImageLinkUrl||'')}" placeholder="Image link URL (optional — blank opens full-size)" oninput="updateBlock(${b.id},'featureImageLinkUrl',this.value)" style="margin-top:4px;" />
         <label>Heading</label>
         <input type="text" value="${escAttr(b.heading)}" placeholder="e.g. Big Announcement"
                oninput="updateBlock(${b.id}, 'heading', this.value)" />
@@ -1487,7 +1497,8 @@
             <input type="text" value="${escAttr(b['image'+n+'CaptionUrl']||'')}" placeholder="https://…"
                    oninput="updateBlock(${b.id},'image${n}CaptionUrl',this.value)" />
           </div>
-        </div>`;
+        </div>
+        <input type="text" value="${escAttr(b['image'+n+'LinkUrl']||'')}" placeholder="Image ${n} link URL (optional — blank opens full-size)" oninput="updateBlock(${b.id},'image${n}LinkUrl',this.value)" style="margin-top:4px;" />`;
       let imageFields = imgField(1);
       if (imgCount >= 2) imageFields += imgField(2);
       if (imgCount >= 3) imageFields += imgField(3);
@@ -1698,7 +1709,7 @@
     const b = { id, type };
     if (type === 'roc') {
       Object.assign(b, {
-        eyebrow: 'ROC', heading: 'Catchy heading', imageUrl: '',
+        eyebrow: 'ROC', heading: 'Catchy heading', imageUrl: '', imageLinkUrl: '',
         bylineName: '', bylineRole: '',
         theme: 'light',
         productName: '', score: '7',
@@ -1732,8 +1743,8 @@
         bylineName: '', bylineRole: '',
         theme: 'light',
         imageLayout: '1x',
-        image1Url: '', image1Alt: '', image2Url: '', image2Alt: '',
-        image3Url: '', image3Alt: '', image4Url: '', image4Alt: '',
+        image1Url: '', image1Alt: '', image1LinkUrl: '', image2Url: '', image2Alt: '', image2LinkUrl: '',
+        image3Url: '', image3Alt: '', image3LinkUrl: '', image4Url: '', image4Alt: '', image4LinkUrl: '',
         body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.\n\nDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
         whatThisMeans: ''
       });
@@ -1837,6 +1848,7 @@
                  oninput="processImageUrl(this,'pqImgMsg_${b.id}',function(u){updatePqBlock(${b.id},'imageUrl',u);})"
                  onpaste="var s=this;setTimeout(function(){processImageUrl(s,'pqImgMsg_${b.id}',function(u){updatePqBlock(${b.id},'imageUrl',u);});},0)" />
           <div id="pqImgMsg_${b.id}"></div>
+          <input type="text" value="${escAttr(b.imageLinkUrl||'')}" placeholder="Image link URL (optional — blank opens full-size)" oninput="updatePqBlock(${b.id},'imageLinkUrl',this.value)" style="margin-top:4px;" />
           <label style="margin-top:10px;">Product Name</label>
           <input type="text" value="${escAttr(b.productName)}" placeholder="e.g. Salesforce" oninput="updatePqBlock(${b.id},'productName',this.value)" />
           <label style="margin-top:10px;">Score</label>
@@ -1904,7 +1916,8 @@
                      oninput="updatePqBlock(${b.id},'image${n}Alt',this.value)" />
             </div>
           </div>
-          <div id="pqImgMsg_${b.id}_${n}"></div>`;
+          <div id="pqImgMsg_${b.id}_${n}"></div>
+          <input type="text" value="${escAttr(b['image'+n+'LinkUrl']||'')}" placeholder="Image ${n} link URL (optional — blank opens full-size)" oninput="updatePqBlock(${b.id},'image${n}LinkUrl',this.value)" style="margin-top:4px;" />`;
         let imageFields = imgField(1);
         if (imgCount >= 2) imageFields += imgField(2);
         if (imgCount >= 3) imageFields += imgField(3);
@@ -1974,7 +1987,7 @@
                     <h2 style="font-family: 'WPP-Light', Arial, Helvetica, sans-serif; font-size: 30px; font-weight: 200; color: ${rocFg}; -webkit-text-fill-color: ${rocFg}; line-height: 1.2; margin: 0 0 24px 0;">${esc(b.heading)}</h2>
                     ${(b.bylineName || b.bylineRole) ? `<p style="font-family: 'WPP-Regular', Arial, Helvetica, sans-serif; font-size: 14px; font-weight: 400; color: ${rocFg}; -webkit-text-fill-color: ${rocFg}; margin: 0 0 24px 0; line-height: 1.5;">${esc(b.bylineName)}${b.bylineName && b.bylineRole ? ' &middot; ' : ''}${esc(b.bylineRole)}</p>` : ''}
                     ${b.imageUrl ? `<!--[if mso]><table border="0" cellpadding="0" cellspacing="0" width="536"><tr><td><![endif]-->
-                    <a href="${esc(b.imageUrl)}" target="_blank"><img src="${esc(b.imageUrl)}" alt="" width="536" style="display: block; max-width: 100%; height: auto; border: 0; outline: none; text-decoration: none; margin: 0 0 24px 0;" /></a>
+                    <a href="${esc(b.imageLinkUrl || b.imageUrl)}" target="_blank"><img src="${esc(b.imageUrl)}" alt="" width="536" style="display: block; max-width: 100%; height: auto; border: 0; outline: none; text-decoration: none; margin: 0 0 24px 0;" /></a>
                     <!--[if mso]></td></tr></table><![endif]-->` : ''}
                     <p style="font-family: 'WPP-Light', Arial, Helvetica, sans-serif; font-size: 18px; font-weight: 200; color: ${rocFg}; -webkit-text-fill-color: ${rocFg}; margin: 0 0 16px 0; line-height: 1.2; text-align: left;">${b.productName ? `${esc(b.productName)} = ` : ''}${scoreNum} – ${esc(scoreLabel)}</p>
                     ${b.body ? emailBodyHtml(b.body,rocFg,'16px') : ''}
@@ -2032,7 +2045,7 @@
         const layout = b.imageLayout || '1x';
         const halfW = 260;
         const img = (n, w) => b['image'+n+'Url']
-          ? `<a href="${esc(b['image'+n+'Url'])}" target="_blank"><img src="${esc(b['image'+n+'Url'])}" alt="${esc(b['image'+n+'Alt']||'')}" width="${w}" style="display:block;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;border-radius:2px;" /></a>`
+          ? `<a href="${esc(b['image'+n+'LinkUrl'] || b['image'+n+'Url'])}" target="_blank"><img src="${esc(b['image'+n+'Url'])}" alt="${esc(b['image'+n+'Alt']||'')}" width="${w}" style="display:block;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;border-radius:2px;" /></a>`
           : `<div style="width:${w}px;height:${Math.round(w/1.82)}px;background:#f0f0f0;display:block;"></div>`;
         let imagesHTML = '';
         if (layout === '1x') {
@@ -2293,8 +2306,9 @@
     const getImg = (n, w) => {
       const url = val('signalImage' + n + 'Url') || '';
       const alt = val('signalImage' + n + 'Alt') || '';
+      const linkUrl = val('signalImage' + n + 'LinkUrl') || url;
       return url
-        ? `<a href="${esc(url)}" target="_blank"><img src="${esc(url)}" alt="${esc(alt)}" width="${w}" style="display:block;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;border-radius:2px;" /></a>`
+        ? `<a href="${esc(linkUrl)}" target="_blank"><img src="${esc(url)}" alt="${esc(alt)}" width="${w}" style="display:block;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;border-radius:2px;" /></a>`
         : '';
     };
     const halfW = 260;
@@ -2522,6 +2536,7 @@
     const title          = 'Newsletter';
     const edDate         = val('editionDate') || '';
     const heroImageUrl   = val('heroImageUrl') || '';
+    const heroImageLinkUrl = val('heroImageLinkUrl') || '';
     const headline       = val('heroHeadline') || "Welcome to [Month's] CX Gazette";
     const heroBylineName  = val('heroBylineName') || '';
     const heroBylineRole  = val('heroBylineRole') || '';
@@ -2563,6 +2578,7 @@
     const insightBylineName = val('insightBylineName') || '';
     const insightBylineRole = val('insightBylineRole') || '';
     const insightImageUrl   = val('insightImageUrl') || '';
+    const insightImageLinkUrl = val('insightImageLinkUrl') || '';
     const insightBody       = val('insightBody') || '';
     const insightLinkLabel  = val('insightLinkLabel') || '';
     const insightLinkUrl    = val('insightLinkUrl') || '';
@@ -2623,7 +2639,7 @@
                     <table border="0" cellpadding="0" cellspacing="0" width="100%">
                       <tr>
                         <td valign="top" width="200" style="width:200px; min-width:200px; padding: 0 20px 0 0;">
-                          ${b.imageUrl ? `<a href="${esc(b.imageUrl)}" target="_blank"><img src="${esc(b.imageUrl)}" alt="${esc(b.imageAlt || '')}" width="200" style="display: block; width: 200px; height: auto; border: 0; outline: none; text-decoration: none; border-radius: 4px;" /></a>` : ''}
+                          ${b.imageUrl ? `<a href="${esc(b.imageLinkUrl || b.imageUrl)}" target="_blank"><img src="${esc(b.imageUrl)}" alt="${esc(b.imageAlt || '')}" width="200" style="display: block; width: 200px; height: auto; border: 0; outline: none; text-decoration: none; border-radius: 4px;" /></a>` : ''}
                         </td>
                         <td valign="top" width="100%">
                           <h2 style="font-family: 'WPP-Light', Arial, Helvetica, sans-serif; font-size: 22px; font-weight: 200; color: #000050; -webkit-text-fill-color: #000050; line-height: 1.3; margin: 0 0 10px 0;">${esc(b.heading)}</h2>
@@ -2668,7 +2684,7 @@
         const featureImageHTML = b.featureImageUrl ? `
                     <tr>
                       <td style="padding: 0; font-size: 0; line-height: 0;">
-                        <a href="${esc(b.featureImageUrl)}" target="_blank"><img src="${esc(b.featureImageUrl)}" alt="" width="100%" style="display: block; width: 100%; height: auto; border: 0; outline: none; text-decoration: none;" /></a>
+                        <a href="${esc(b.featureImageLinkUrl || b.featureImageUrl)}" target="_blank"><img src="${esc(b.featureImageUrl)}" alt="" width="100%" style="display: block; width: 100%; height: auto; border: 0; outline: none; text-decoration: none;" /></a>
                       </td>
                     </tr>` : '';
         const featureSubheadingHTML = b.subheading ? `
@@ -2707,7 +2723,7 @@
         const layout = b.imageLayout || '1x';
         const halfW = 260;
         const img = (n, w) => b['image'+n+'Url']
-          ? `<a href="${esc(b['image'+n+'Url'])}" target="_blank"><img src="${esc(b['image'+n+'Url'])}" alt="${esc(b['image'+n+'Alt']||'')}" width="${w}" style="display:block;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;border-radius:2px;" /></a>`
+          ? `<a href="${esc(b['image'+n+'LinkUrl'] || b['image'+n+'Url'])}" target="_blank"><img src="${esc(b['image'+n+'Url'])}" alt="${esc(b['image'+n+'Alt']||'')}" width="${w}" style="display:block;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;border-radius:2px;" /></a>`
           : '';
         const caption = (n) => {
           const text = b['image'+n+'Caption'];
@@ -2900,7 +2916,7 @@
           <tr id="prev-intro">
             <td style="background-color: ${introBg}; padding: 0; font-size: 0; line-height: 0;">
               <!--[if mso]><table border="0" cellpadding="0" cellspacing="0" width="600"><tr><td><![endif]-->
-              <a href="${esc(heroImageUrl) || 'https://res.cloudinary.com/dxfep8qat/image/upload/v1782034638/image_placeholder_fhlws0.jpg'}" target="_blank"><img src="${esc(heroImageUrl) || 'https://res.cloudinary.com/dxfep8qat/image/upload/v1782034638/image_placeholder_fhlws0.jpg'}" alt="" width="600" style="display: block; width: 100%; max-width: 600px; height: auto; border: 0; outline: none; text-decoration: none;" /></a>
+              <a href="${esc(heroImageLinkUrl || heroImageUrl) || 'https://res.cloudinary.com/dxfep8qat/image/upload/v1782034638/image_placeholder_fhlws0.jpg'}" target="_blank"><img src="${esc(heroImageUrl) || 'https://res.cloudinary.com/dxfep8qat/image/upload/v1782034638/image_placeholder_fhlws0.jpg'}" alt="" width="600" style="display: block; width: 100%; max-width: 600px; height: auto; border: 0; outline: none; text-decoration: none;" /></a>
               <!--[if mso]></td></tr></table><![endif]-->
             </td>
           </tr>
@@ -2950,7 +2966,7 @@
                   <td style="padding-top: 24px;">
                     ${insightHeading ? `<h2 style="font-family: 'WPP-Light', Arial, Helvetica, sans-serif; font-size: 30px; font-weight: 200; color: ${insightFg}; -webkit-text-fill-color: ${insightFg}; line-height: 1.2; margin: 0 0 16px 0;">${esc(insightHeading)}</h2>` : ''}
                     ${(insightBylineName || insightBylineRole) ? `<p style="font-family: 'WPP-Regular', Arial, Helvetica, sans-serif; font-size: 14px; font-weight: 400; color: ${insightFg}; -webkit-text-fill-color: ${insightFg}; margin: 0 0 16px 0; line-height: 1.5;">${esc(insightBylineName)}${insightBylineName && insightBylineRole ? ' &middot; ' : ''}${esc(insightBylineRole)}</p>` : ''}
-                    ${insightImageUrl ? `<!--[if mso]><table border="0" cellpadding="0" cellspacing="0" width="536"><tr><td><![endif]--><a href="${esc(insightImageUrl)}" target="_blank"><img src="${esc(insightImageUrl)}" alt="" width="536" style="display: block; max-width: 100%; height: auto; border: 0; outline: none; text-decoration: none; margin: 0 0 16px 0;" /></a><!--[if mso]></td></tr></table><![endif]-->` : ''}
+                    ${insightImageUrl ? `<!--[if mso]><table border="0" cellpadding="0" cellspacing="0" width="536"><tr><td><![endif]--><a href="${esc(insightImageLinkUrl || insightImageUrl)}" target="_blank"><img src="${esc(insightImageUrl)}" alt="" width="536" style="display: block; max-width: 100%; height: auto; border: 0; outline: none; text-decoration: none; margin: 0 0 16px 0;" /></a><!--[if mso]></td></tr></table><![endif]-->` : ''}
                     ${insightBody ? emailBodyHtml(insightBody,insightFg,'16px') : ''}
                     ${insightLinkLabel && insightLinkUrl ? `<table border="0" cellpadding="0" cellspacing="0" style="margin-top: 18px;"><tr><td align="center" bgcolor="${insightBtnBg}" style="background-color: ${insightBtnBg}; border-radius: 4px;">
                       <a href="${esc(insightLinkUrl)}" target="_blank" style="display: inline-block; padding: 12px 32px; color: #ffffff; -webkit-text-fill-color: #ffffff; font-family: 'WPP-Regular', Arial, Helvetica, sans-serif; font-size: 16px; font-weight: bold; text-decoration: none; line-height: 1;">${esc(insightLinkLabel)}</a>
@@ -3109,14 +3125,14 @@
 
   // ── Draft save / restore ──
   function getFormState() {
-    const fieldIds = ['editionDate','heroImageUrl',
+    const fieldIds = ['editionDate','heroImageUrl','heroImageLinkUrl',
       'heroHeadline','heroBylineName','heroBylineRole','heroBody',
       'triviaEyebrow','triviaQuestion','triviaEmoji','quoteText','quoteAuthor',
       'signalTheme','signalEyebrow','signalHeading','signalBylineName','signalBylineRole','signalImageLayout',
-      'signalImage1Url','signalImage1Alt','signalImage2Url','signalImage2Alt',
-      'signalImage3Url','signalImage3Alt','signalImage4Url','signalImage4Alt',
+      'signalImage1Url','signalImage1Alt','signalImage1LinkUrl','signalImage2Url','signalImage2Alt','signalImage2LinkUrl',
+      'signalImage3Url','signalImage3Alt','signalImage3LinkUrl','signalImage4Url','signalImage4Alt','signalImage4LinkUrl',
       'signalBody','signalBottomLine','signalBtnLabel','signalBtnUrl','signalBtnStyle',
-      'insightEyebrow','insightHeading','insightBylineName','insightBylineRole','insightImageUrl','insightBody','insightLinkLabel','insightLinkUrl',
+      'insightEyebrow','insightHeading','insightBylineName','insightBylineRole','insightImageUrl','insightImageLinkUrl','insightBody','insightLinkLabel','insightLinkUrl',
       'linksEyebrow','linksSubheading','linksSectionTheme',
       'triviaAnswerEyebrow','triviaAnswer','triviaLinkLabel','triviaLinkUrl','triviaAnswerTheme',
       'teamEyebrow','headerStyle',
